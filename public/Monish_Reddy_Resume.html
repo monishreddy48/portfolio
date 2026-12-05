@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Monish Reddy - One-Page Resume (Editable)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background-color: #27272a;
+      color: #18181b;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1.35;
+    }
+    .toolbar {
+      width: 100%;
+      max-width: 210mm;
+      background: #18181b;
+      color: #ffffff;
+      padding: 12px 20px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    }
+    .toolbar-title {
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .badge {
+      background: #f59e0b;
+      color: #000;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+    .btn-group {
+      display: flex;
+      gap: 10px;
+    }
+    .btn {
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid #3f3f46;
+      background: #27272a;
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+    .btn:hover {
+      background: #3f3f46;
+    }
+    .btn-primary {
+      background: #f59e0b;
+      color: #000;
+      border-color: #f59e0b;
+      font-weight: 700;
+    }
+    .btn-primary:hover {
+      background: #d97706;
+      border-color: #d97706;
+    }
+    .resume-page {
+      width: 100%;
+      max-width: 210mm;
+      min-height: 297mm;
+      background: #ffffff;
+      padding: 36px 42px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+      outline: none;
+    }
+    .resume-page[contenteditable="true"] {
+      border: 2px dashed #f59e0b;
+    }
+    .header {
+      border-bottom: 2px solid #18181b;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+    }
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      text-transform: uppercase;
+    }
+    .header-meta {
+      font-size: 11px;
+      font-weight: 700;
+      color: #52525b;
+      font-family: monospace;
+    }
+    .title-sub {
+      font-size: 11px;
+      font-weight: 700;
+      color: #3f3f46;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-top: 2px;
+    }
+    .contact-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 11px;
+      color: #52525b;
+      margin-top: 6px;
+    }
+    .section {
+      margin-bottom: 11px;
+    }
+    .section-title {
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      border-bottom: 1px solid #d4d4d8;
+      padding-bottom: 2px;
+      margin-bottom: 5px;
+      color: #18181b;
+      font-family: monospace;
+    }
+    .profile-text {
+      font-size: 11px;
+      color: #27272a;
+      line-height: 1.35;
+    }
+    .edu-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 11.5px;
+    }
+    .edu-row strong {
+      font-weight: 700;
+      color: #09090b;
+    }
+    .edu-period {
+      font-size: 10.5px;
+      font-family: monospace;
+      color: #52525b;
+      font-weight: 600;
+    }
+    .edu-sub {
+      font-size: 11px;
+      color: #27272a;
+      margin-top: 1px;
+    }
+    .coursework {
+      font-size: 10px;
+      color: #52525b;
+      margin-top: 2px;
+    }
+    .skills-list {
+      font-size: 10.5px;
+      color: #27272a;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .project-item {
+      margin-bottom: 6px;
+    }
+    .project-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 11px;
+    }
+    .project-header strong {
+      font-weight: 700;
+      color: #09090b;
+    }
+    .project-link {
+      font-size: 9.5px;
+      font-family: monospace;
+      color: #18181b;
+      text-decoration: underline;
+    }
+    .project-bullets {
+      list-style-type: disc;
+      margin-left: 16px;
+      font-size: 10.5px;
+      color: #3f3f46;
+      line-height: 1.3;
+      margin-top: 2px;
+    }
+    .leadership-item {
+      margin-bottom: 4px;
+      font-size: 10.5px;
+    }
+    .leadership-header {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 600;
+      color: #18181b;
+    }
+    .leadership-desc {
+      color: #4b5563;
+      line-height: 1.25;
+    }
+    .cert-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px 16px;
+      font-size: 10.5px;
+      color: #27272a;
+    }
+
+    @media print {
+      body {
+        background: transparent !important;
+        padding: 0 !important;
+      }
+      .toolbar {
+        display: none !important;
+      }
+      .resume-page {
+        box-shadow: none !important;
+        border: none !important;
+        padding: 0 !important;
+        max-width: 100% !important;
+      }
+      @page {
+        size: A4 portrait;
+        margin: 8mm 10mm;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Edit & Print Toolbar -->
+  <div class="toolbar">
+    <div class="toolbar-title">
+      <span>Monish Reddy — Official Curriculum Vitae</span>
+      <span class="badge">1-Page ATS Ready</span>
+    </div>
+    <div class="btn-group">
+      <button class="btn" onclick="toggleEdit()">✏️ Toggle Live Edit</button>
+      <button class="btn btn-primary" onclick="window.print()">🖨️ Print / Save as PDF</button>
+    </div>
+  </div>
+
+  <!-- The Strict 1-Page Editable Document -->
+  <div class="resume-page" id="resume" contenteditable="true">
+    
+    <!-- Header -->
+    <div class="header">
+      <div class="header-top">
+        <h1>Monish Reddy</h1>
+        <span class="header-meta">B.E. CSE (AI &amp; ML) &bull; CLASS OF 2028</span>
+      </div>
+      <p class="title-sub">AI &amp; ML Student &bull; Aspiring AI Engineer &bull; Software Developer</p>
+      <div class="contact-bar">
+        <span>📍 Bengaluru, Karnataka, India</span>
+        <span>•</span>
+        <span>📧 monishreddy48.dev@gmail.com</span>
+        <span>•</span>
+        <span>📱 +91 [Enter Phone Number]</span>
+        <span>•</span>
+        <span>🔗 linkedin.com/in/c-monish-reddy</span>
+        <span>•</span>
+        <span>💻 github.com/monishreddy48</span>
+      </div>
+    </div>
+
+    <!-- Executive Summary -->
+    <div class="section">
+      <div class="section-title">Executive Profile</div>
+      <p class="profile-text">
+        Computer Science &amp; Engineering undergraduate specializing in Artificial Intelligence and Machine Learning at Nagarjuna College of Engineering and Technology (NCET), Bengaluru. Passionate about building intelligent software, training computer vision pipelines, and architecting database-driven full-stack applications with Python, Flask, and relational schemas. Proven team leader under the VTU VRIF research initiative, driven by an authentic "learn by building" engineering philosophy.
+      </p>
+    </div>
+
+    <!-- Education -->
+    <div class="section">
+      <div class="section-title">Education</div>
+      <div class="edu-row">
+        <span><strong>Nagarjuna College of Engineering and Technology (NCET)</strong> — Bengaluru, India</span>
+        <span class="edu-period">2024 – 2028 (Expected)</span>
+      </div>
+      <div class="edu-sub">
+        <span>Bachelor of Engineering in Computer Science and Engineering (Artificial Intelligence &amp; Machine Learning)</span>
+        <span style="font-size: 10px; color: #52525b; font-family: monospace;"> &bull; Affiliated to VTU Belagavi</span>
+      </div>
+      <p class="coursework">
+        <strong>Relevant Coursework:</strong> Data Structures &amp; Algorithms, Object-Oriented Programming (Java/Python), Database Management Systems (MySQL), Machine Learning Fundamentals, Computer Networks, Operating Systems, Discrete Mathematics.
+      </p>
+    </div>
+
+    <!-- Technical Skills -->
+    <div class="section">
+      <div class="section-title">Technical Competencies</div>
+      <div class="skills-list">
+        <p><strong>Programming Languages:</strong> Python, C, Java, SQL</p>
+        <p><strong>AI &amp; Machine Learning:</strong> ML Fundamentals, Deep Learning, Computer Vision (OpenCV), Generative AI, LangChain, Groq API, Data Preprocessing</p>
+        <p><strong>Web Technologies &amp; Frameworks:</strong> Flask, Streamlit, HTML5, CSS3, JavaScript</p>
+        <p><strong>Databases &amp; Developer Tools:</strong> MySQL (Relational Schema Design), NoSQL, Git, GitHub, VS Code</p>
+      </div>
+    </div>
+
+    <!-- Featured Projects -->
+    <div class="section">
+      <div class="section-title">Featured Projects</div>
+
+      <!-- Project 1 -->
+      <div class="project-item">
+        <div class="project-header">
+          <span><strong>Zero Hunger Mission</strong> | Python, Flask, MySQL, HTML, CSS, JavaScript</span>
+          <span class="project-link">github.com/monishreddy48/zero-hunger-mission</span>
+        </div>
+        <ul class="project-bullets">
+          <li>Engineered a centralized food redistribution platform connecting restaurants with verified community NGOs to distribute surplus edible meals.</li>
+          <li>Designed normalized MySQL database schema for inventory logging, expiry windows, and role-based donor vs. distributor views.</li>
+        </ul>
+      </div>
+
+      <!-- Project 2 -->
+      <div class="project-item">
+        <div class="project-header">
+          <span><strong>Hospital Management System</strong> | Python, Flask, MySQL</span>
+          <span class="project-link">github.com/monishreddy48/hospital_managment_system</span>
+        </div>
+        <ul class="project-bullets">
+          <li>Architected clinical record management software centralizing patient admissions, doctor appointments, diagnosis history, and billing.</li>
+          <li>Implemented referential integrity constraints preventing appointment collision and structured query optimization for reporting.</li>
+        </ul>
+      </div>
+
+      <!-- Project 3 -->
+      <div class="project-item">
+        <div class="project-header">
+          <span><strong>Real-Time Object Detection</strong> | Python, OpenCV, Computer Vision [In Active Development]</span>
+          <span class="project-link">github.com/monishreddy48</span>
+        </div>
+        <ul class="project-bullets">
+          <li>Constructing real-time video stream capture loop with frame resizing, color space transformations, and bounding box visualization.</li>
+          <li>Benchmarking detection latency, frame rate trade-offs, and confidence threshold filters across variable lighting environments.</li>
+        </ul>
+      </div>
+
+      <!-- Project 4 -->
+      <div class="project-item">
+        <div class="project-header">
+          <span><strong>JARVIS – Personal AI Assistant</strong> | Python, Streamlit, LangChain, Groq API</span>
+          <span class="project-link">github.com/monishreddy48</span>
+        </div>
+        <ul class="project-bullets">
+          <li>Integrated Groq API's ultra-low latency inference engine with LangChain memory orchestration for interactive context retention.</li>
+          <li>Developed responsive conversational interface in Streamlit supporting prompt directives and dynamic query resolution.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Leadership & Technical Activities -->
+    <div class="section">
+      <div class="section-title">Leadership &amp; Technical Activities</div>
+      
+      <div class="leadership-item">
+        <div class="leadership-header">
+          <span>Google Student Ambassador &bull; NCET Campus</span>
+          <span style="font-family: monospace; font-size: 10px; font-weight: normal; color: #52525b;">Active Engagement</span>
+        </div>
+        <p class="leadership-desc">Advocating peer learning on Google developer technologies, Google Cloud, and practical AI tooling across undergraduate cohorts.</p>
+      </div>
+
+      <div class="leadership-item">
+        <div class="leadership-header">
+          <span>Team Leader &bull; SAMSHODHANA (VTU VRIF Initiative)</span>
+          <span style="font-family: monospace; font-size: 10px; font-weight: normal; color: #52525b;">Research Initiative</span>
+        </div>
+        <p class="leadership-desc">Coordinating a 5-member student engineering team under Visvesvaraya Technological University Research &amp; Innovation Foundation.</p>
+      </div>
+
+      <div class="leadership-item">
+        <div class="leadership-header">
+          <span>Technical Training &bull; Torii Minds &amp; Technical Hub</span>
+          <span style="font-family: monospace; font-size: 10px; font-weight: normal; color: #52525b;">Advanced Program</span>
+        </div>
+        <p class="leadership-desc">Completing immersive enterprise software development and algorithmic problem solving under expert mentor guidance.</p>
+      </div>
+    </div>
+
+    <!-- Certifications & Credentials -->
+    <div class="section" style="margin-bottom: 0;">
+      <div class="section-title">Certifications &amp; Credentials</div>
+      <div class="cert-grid">
+        <div>• <strong>Oracle Technical Credential</strong> — Oracle Learning Track</div>
+        <div>• <strong>Red Hat Certified Badge</strong> — Enterprise Linux &amp; Software</div>
+        <div>• <strong>Cisco Networking Academy Badge</strong> — Networks &amp; Logic</div>
+        <div>• <strong>SAMSHODHANA Recognition</strong> — VTU Research &amp; Innovation</div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    let isEditing = true;
+    function toggleEdit() {
+      const el = document.getElementById('resume');
+      isEditing = !isEditing;
+      el.contentEditable = isEditing;
+      if (isEditing) {
+        alert("Edit Mode ON: Click any text directly on the resume to edit. When done, click 'Print / Save as PDF'.");
+      }
+    }
+  </script>
+</body>
+</html>
